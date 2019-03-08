@@ -1,4 +1,9 @@
 # How to test solution
+```
+sbt docker
+docker-compose run
+./create_topics
+```
 # Design 
 ## Overview
 ## Solar Plant Generator
