@@ -1,0 +1,23 @@
+# How to test solution
+# Design 
+## Overview
+## Solar Plant Generator
+We are modeling solar plants generator based on Akka structure. We have the following actors:
+* Sensor
+* Solar Panel
+* Solar Plant
+* Solar Plant Manager
+
+Where Solar Plant Manager has multiple Solar Plants as children, which in turn has multiple Solar Panels as children etc.
+Data retrieval as well as transmitting it to the Kafka is mainly the responsibility of Solar Plant Manager. With a specified timeout, it will move request regarding information retrieval down the tree up the leaves, which are our sensors.
+
+Then sensors fill all the relevant data and pass it up the tree. On each actor level, our data record is enriched with additional relevant information until it reaches the root Solar Plant Manager actor. The latter will push information to the Kafka topic via special DataWriter.
+
+With this approach, we will have a clear incapsulation of details on each level, where from the end point we simply interact with a single Solar Plant Manager actor with the ability to configure a number of plants, sensors, etc. via global configs. 
+
+## Weather Generator
+## Streaming Application
+Streaming application produces enriched records based on streams from weather and sensor topics. As was mentioned above, sensor records is a continuous stream of measurements taken from solar plants with a specified time interval. While weather data is a stream with an actual weather conditions on each geographical location, that is a changelog of an actual weather at a particular location. 
+
+So we manipulate with weather stream via KTable in order to constantly have that updated information there. Then, when each new measurement is received from sensor KStream, we join it with an actual weather conditions at that location and write produced record into enriched output topic.
+# Limitations
