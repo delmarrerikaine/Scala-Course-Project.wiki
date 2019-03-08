@@ -17,7 +17,7 @@ With this approach, we will have a clear encapsulation of details on each level,
 
 ## Weather Provider
 
-Weather Provider is a service that makes scheduled requests for external weather api based on the location information. It calls for temperature, humidity and the timestamp at which the measurements were made. After the data is retrieved it then gets pushed to separate topic in order to be merged with other topics. The data is in JSON format - it is uniquely identifiable and easy to interpret.
+Weather Provider is a service that makes scheduled requests for external weather API based on the location information. It calls for temperature, humidity and the timestamp at which the measurements were made. After the data is retrieved it then gets pushed to separate topic in order to be merged with other topics. The data is in JSON format - it is uniquely identifiable and easy to interpret. External API used is OpenWeatherMap - perhaps, the most popular one. It provides easy access to current weather at any location and has many additional information.
 
 ## Streaming Application
 Streaming application produces enriched records based on streams from weather and sensor topics. As was mentioned above, sensor records is a continuous stream of measurements taken from solar plants with a specified time interval. While weather data is a stream with an actual weather conditions on each geographical location, that is a changelog of an actual weather at a particular location. 
