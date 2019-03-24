@@ -4,6 +4,11 @@ sbt docker
 docker-compose run
 ./create_topics
 ```
+please note that if streaming-app will exit before topics were created perform
+```
+docker-compose down
+docker-compose up
+```
 # Design 
 ## Overview
 ## Solar Plant Generator
@@ -29,3 +34,5 @@ Streaming application produces enriched records based on streams from weather an
 
 So we manipulate with weather stream via KTable in order to constantly have that updated information there. Then, when each new measurement is received from sensor KStream, we join it with an actual weather conditions at that location and write produced record into enriched output topic.
 # Limitations
+The application complies with requirements (50 solar panels 4 sensors each on 20 Plants send data every second). During performance testing, streaming-app was scaled 3 times.
+The solution was tested on the GCP with n1-standard-8 VM (8 vCPU and 30 GB RAM) - cost estimate: 204$ for computing engine + network
