@@ -11,6 +11,10 @@ docker-compose up
 ```
 # Design 
 ## Overview
+The base functionality was implemented here along with the following additional parts:
+* Solar Plant Generator is created based on actors
+* Records are enriched with weather per location of a solar plant
+* Scaling on a staging environment
 ## Solar Plant Generator
 We are modeling solar plants generator based on Akka structure. We have the following actors:
 * Sensor
